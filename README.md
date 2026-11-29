@@ -1,37 +1,35 @@
 # ☁️ CloudOps Manager
 ### Centralized Cloud Infrastructure Management, Monitoring & Incident Management Platform
 
-<p align="center">
   <strong>One Platform. Complete Infrastructure Visibility. Smarter Operations.</strong>
-</p>
 
-<p align="center">
-  A centralized web-based platform designed to manage cloud projects, servers, applications, infrastructure monitoring, and operational incidents through a unified interface.
-</p>
+
+
+A centralized web-based platform designed to manage cloud projects, servers, applications, infrastructure monitoring, and operational incidents through a unified interface.
+
 
 ---
 
 ## Table of Contents
 
-- [Overview](#-overview)
-- [Business Context](#-business-context)
-- [Project Objectives](#-project-objectives)
-- [Key Features](#-key-features)
-- [System Architecture](#-system-architecture)
-- [Infrastructure Simulation](#-infrastructure-simulation)
-- [Monitoring and Alerting Workflow](#-monitoring-and-alerting-workflow)
-- [User Roles and Permissions](#-user-roles-and-permissions)
-- [Technology Stack](#-technology-stack)
-- [Database Overview](#-database-overview)
-- [Project Structure](#-project-structure)
-- [Security and Quality](#-security-and-quality)
-- [Deployment Architecture](#-deployment-architecture)
-- [UML Diagrams](#-uml-diagrams)
-- [Installation and Usage](#-installation-and-usage)
-- [Team](#-team)
+- [Overview](#overview)
+- [Business Context](#business-context)
+- [Project Objectives](#project-objectives)
+- [Key Features](#key-features)
+- [System Architecture](#system-architecture)
+- [Infrastructure Simulation](#infrastructure-simulation)
+- [Monitoring and Alerting Workflow](#monitoring-and-alerting-workflow)
+- [User Roles and Permissions](#user-roles-and-permissions)
+- [Technology Stack](#technology-stack)
+- [Database Overview](#database-overview)
+- [Project Structure](#project-structure)
+- [Security and Quality](#security-and-quality)
+- [Deployment Architecture](#deployment-architecture)
+- [UML Diagrams](#uml-diagrams)
+- [Installation and Usage](#installation-and-usage)
 
 ---
-
+<a id="overview"></a>
 ## Overview
 
 **CloudOps Manager** is a cloud infrastructure management and monitoring platform that provides organizations with a centralized environment to manage their IT resources and monitor the health of their infrastructure.
@@ -49,7 +47,7 @@ The platform follows a modular full-stack architecture based on a REST API, a we
 Provide a unified, secure, and scalable environment that simplifies cloud operations and improves infrastructure visibility, reliability, and operational efficiency.
 
 ---
-
+<a id="business-context"></a>
 ## Business Context
 
 Organizations managing distributed infrastructure often face several operational challenges:
@@ -63,7 +61,7 @@ Organizations managing distributed infrastructure often face several operational
 CloudOps Manager provides a centralized solution to these problems by combining resource management, monitoring, and incident handling in a single application.
 
 ---
-
+<a id="project-objectives"></a>
 ##  Project Objectives
 
 The main objectives of CloudOps Manager are:
@@ -79,7 +77,7 @@ The main objectives of CloudOps Manager are:
 | O7 | Quality and Documentation | Provide API documentation, validation, testing, and technical documentation. |
 
 ---
-
+<a id="key-features"></a>
 ## Key Features
 
 ### 1. Project and Team Management
@@ -167,7 +165,7 @@ CloudOps Manager uses secure authentication and role-based access control (RBAC)
 - Restricted administrative operations.
 
 ---
-
+<a id="system-architecture"></a>
 ##  System Architecture
 
 CloudOps Manager follows a three-tier architecture that separates the presentation layer, business logic, and data persistence.
@@ -302,8 +300,9 @@ Example of simulated infrastructure resources:
 *The values above are illustrative examples, not live infrastructure measurements.*
 
 ---
+<a id="monitoring-and-alerting-workflow"></a>
 
-##  Monitoring and Alerting Workflow
+## Monitoring and Alerting Workflow
 
 Monitoring is one of the central components of CloudOps Manager.
 
@@ -365,8 +364,9 @@ stateDiagram-v2
 The incident lifecycle allows operational teams to identify, acknowledge, investigate, and resolve infrastructure problems while maintaining an incident history.
 
 ---
+<a id="user-roles-and-permissions"></a>
 
-##  User Roles and Permissions
+## User Roles and Permissions
 
 CloudOps Manager defines three human user roles with different authorization levels.
 
@@ -410,6 +410,7 @@ Responsible for consulting infrastructure information.
 - View alert and incident history.
 
 ---
+<a id="technology-stack"></a>
 
 ## Technology Stack
 
@@ -477,8 +478,9 @@ Used to package and orchestrate the main application services:
 - Persistent database storage.
 
 ---
+<a id="database-overview"></a>
 
-##  Database Overview
+## Database Overview
 
 CloudOps Manager uses a relational database model to maintain relationships between infrastructure resources.
 
@@ -519,6 +521,7 @@ erDiagram
 *This diagram represents the conceptual relationships of the platform. The final physical database model defines the exact foreign keys, constraints, and cardinalities.*
 
 ---
+<a id="project-structure"></a>
 
 ## Project Structure
 
@@ -560,6 +563,7 @@ CloudOps-Manager/
 - `README.md`: Project introduction and documentation.
 
 ---
+<a id="security-and-quality"></a>
 
 ## Security and Quality
 
@@ -595,6 +599,7 @@ Security and reliability are fundamental aspects of CloudOps Manager.
 - Controlled periodic monitoring operations.
 
 ---
+<a id="deployment-architecture"></a>
 
 ## Deployment Architecture
 
@@ -636,9 +641,9 @@ The application architecture is designed to support deployment on:
 Cloud deployment is considered a future deployment target, separate from the core application architecture.
 
 ---
+<a id="uml-diagrams"></a>
 
 ## UML Diagrams
-
 This section is reserved for the formal UML documentation of CloudOps Manager.
 
 The diagrams will describe the system's functional behavior, structural organization, and interactions between components.
@@ -663,29 +668,7 @@ The diagrams will describe the system's functional behavior, structural organiza
 
 ![CloudOps Manager - Class Diagram](docs/diagrams/class-diagram.png)
 
-### 3. Sequence Diagrams
-
-**Purpose:** Describe the chronological interactions between users, frontend components, backend services, and the database during important operations.
-
-**Sequence Diagram 1 – User Authentication**
-
-<!-- INSERT AUTHENTICATION SEQUENCE DIAGRAM HERE -->
-
-![Authentication Sequence Diagram](docs/diagrams/sequence-authentication.png)
-
-**Sequence Diagram 2 – Infrastructure Monitoring and Alert Detection**
-
-<!-- INSERT MONITORING SEQUENCE DIAGRAM HERE -->
-
-![Monitoring Sequence Diagram](docs/diagrams/sequence-monitoring.png)
-
-**Sequence Diagram 3 – Server Management**
-
-<!-- INSERT SERVER MANAGEMENT SEQUENCE DIAGRAM HERE -->
-
-![Server Management Sequence Diagram](docs/diagrams/sequence-server-management.png)
-
----
+<a id="installation-and-usage"></a>
 
 ## Installation and Usage
 
