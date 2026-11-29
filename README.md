@@ -666,7 +666,7 @@ The diagrams will describe the system's functional behavior, structural organiza
 
 <!-- INSERT CLASS DIAGRAM HERE -->
 
-![CloudOps Manager - Class Diagram](docs/diagrams/class-diagram.png)
+![CloudOps Manager - Class Diagram](docs/diagrams/diagram-de-class.png)
 
 <a id="installation-and-usage"></a>
 
