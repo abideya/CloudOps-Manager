@@ -160,7 +160,7 @@ CloudOps Manager uses secure authentication and role-based access control (RBAC)
 - JWT-based authentication.
 - Secure password hashing.
 - Protected API endpoints.
-- Role-based authorization.
+- Role-based authorization (RBAC).
 - User and profile management.
 - Restricted administrative operations.
 
