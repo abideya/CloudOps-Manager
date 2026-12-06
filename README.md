@@ -113,7 +113,7 @@ Monitor the operational health of registered servers through:
 - CPU utilization (%).
 - RAM utilization (%).
 - Historical performance measurements.
-- Server availability and uptime.
+- Server availability .
 - Periodic metric updates.
 - Performance visualization through charts.
 
