@@ -680,13 +680,8 @@ The diagrams will describe the system's functional behavior, structural organiza
 - Docker Compose
 - Git
 
-### Clone the Repository
 
-```bash
-git clone https://github.com/YOUR_USERNAME/CloudOps-Manager.git
 
-cd CloudOps-Manager
-```
 
 ### Start the Application with Docker Compose
 
