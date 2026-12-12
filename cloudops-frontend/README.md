@@ -7,8 +7,9 @@ The dashboard features a clean, responsive interface with a professional blue de
 ### Dashboard Overview
 
 <!-- Add your dashboard screenshot here -->
-![CloudOps Manager Dashboard-Page1](CloudOps-Manager/docs/diagrams/dash1.png)
-![CloudOps Manager Dashboard-Page2](docs/diagrams/dash2.png)
+![CloudOps Manager Dashboard - Page 1](docs/diagrams/dash1.png)
+
+![CloudOps Manager Dashboard - Page 2](docs/diagrams/dash2.png)
 
 ### Key Features
 
