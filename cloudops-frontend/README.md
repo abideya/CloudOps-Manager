@@ -44,7 +44,7 @@ Supported roles:
 
 ![CloudOps Manager Dashboard - admin_interface](docs/diagrams/admin_interface.png)
 
-![CloudOps Manager Dashboard - devops_interface](docs/diagrams/devops_interface.png)
+![CloudOps Manager Dashboard - devops_interface](docs/diagrams/devops-interface.png)
 
 ![CloudOps Manager Dashboard - viewer_interface](docs/diagrams/viewer_interface.png)
 
