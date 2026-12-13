@@ -46,7 +46,7 @@ Supported roles:
 
 ![CloudOps Manager Dashboard - devops_interface](docs/diagrams/devops-interface.png)
 
-![CloudOps Manager Dashboard - viewer_interface](docs/diagrams/viewer_interface.png)
+
 
 The main dashboard provides a centralized view of cloud operations.
 
