@@ -1,8 +1,7 @@
 
 "use client";
 
-import { useEffect, useState } from "react";
-import { useAuth } from "@/components/auth/auth-provider";
+import { useState } from "react";
 import {
   Settings,
   User,
@@ -16,8 +15,7 @@ import {
   Clock,
   CheckCircle2,
 } from "lucide-react";
-const { user } = useAuth();
-const isAdmin = user?.role === "admin";
+
 type SettingsTab = "General" | "Profile" | "Notifications" | "Security";
 
 export default function SettingsPage() {
@@ -77,14 +75,7 @@ export default function SettingsPage() {
       description: "Manage account security and sessions",
     },
   ];
-  const visibleTabs = tabs.filter(
-  (tab) => isAdmin || tab.name !== "Security"
-);
-  useEffect(() => {
-  if (!isAdmin && activeTab === "Security") {
-    setActiveTab("General");
-  }
-}, [isAdmin, activeTab]);
+
   const saveSettings = () => {
     setSaved(true);
     window.setTimeout(() => setSaved(false), 2500);
@@ -129,7 +120,7 @@ export default function SettingsPage() {
           </p>
 
           <div className="space-y-1">
-            {visibleTabs.map((tab) => {
+            {tabs.map((tab) => {
               const Icon = tab.icon;
               const active = activeTab === tab.name;
 
@@ -158,7 +149,7 @@ export default function SettingsPage() {
               {activeTab} Settings
             </h2>
             <p className="mt-1 text-sm text-[var(--text-secondary)]">
-              {visibleTabs.find((tab) => tab.name === activeTab)?.description}
+              {tabs.find((tab) => tab.name === activeTab)?.description}
             </p>
           </div>
 
@@ -360,7 +351,7 @@ export default function SettingsPage() {
           )}
 
           {/* Security */}
-          {activeTab === "Security" && isAdmin && (
+          {activeTab === "Security" && (
             <div className="max-w-2xl space-y-6">
               <div className="flex items-start gap-3 rounded-xl border border-blue-500/20 bg-blue-500/5 p-4">
                 <ShieldCheck className="mt-0.5 shrink-0 text-blue-500" size={22} />

@@ -3,6 +3,8 @@
 
 import { useState } from "react";
 import Link from "next/link";
+import { Chatbot } from "@/components/chatbot/chatbot";
+
 import {
   Search,
   Bell,
@@ -11,17 +13,14 @@ import {
   Sun,
   Moon,
   X,
-  Check,
   CheckCheck,
   AlertTriangle,
   Info,
   AlertCircle,
   Server,
   Activity,
-  Settings,
   BookOpen,
   Keyboard,
-  ExternalLink,
 } from "lucide-react";
 
 import { Sidebar } from "@/components/sidebar";
@@ -39,12 +38,36 @@ type Notification = {
 };
 
 const searchItems = [
-  { title: "Overview", description: "Dashboard overview", href: "/" },
-  { title: "Infrastructure", description: "Manage infrastructure", href: "/infrastructure" },
-  { title: "Monitoring", description: "Monitor resources and performance", href: "/monitoring" },
-  { title: "Incidents", description: "Manage infrastructure incidents", href: "/incidents" },
-  { title: "Alerts", description: "View and manage alerts", href: "/alerts" },
-  { title: "Settings", description: "Application settings", href: "/settings" },
+  {
+    title: "Overview",
+    description: "Dashboard overview",
+    href: "/",
+  },
+  {
+    title: "Infrastructure",
+    description: "Manage infrastructure",
+    href: "/infrastructure",
+  },
+  {
+    title: "Monitoring",
+    description: "Monitor resources and performance",
+    href: "/monitoring",
+  },
+  {
+    title: "Incidents",
+    description: "Manage infrastructure incidents",
+    href: "/incidents",
+  },
+  {
+    title: "Alerts",
+    description: "View and manage alerts",
+    href: "/alerts",
+  },
+  {
+    title: "Settings",
+    description: "Application settings",
+    href: "/settings",
+  },
 ];
 
 const initialNotifications: Notification[] = [
@@ -96,6 +119,10 @@ export function DashboardLayout({
   const { theme, toggleTheme } = useTheme();
   const { user, logout } = useAuth();
 
+  const isAdmin = user?.role === "admin";
+  const canUseChatbot =
+    user?.role === "devops" || user?.role === "viewer";
+
   const initials = (user?.name || "User")
     .split(" ")
     .map((part) => part[0])
@@ -103,7 +130,9 @@ export function DashboardLayout({
     .slice(0, 2)
     .toUpperCase();
 
-  const unreadCount = notifications.filter((n) => !n.read).length;
+  const unreadCount = notifications.filter(
+    (notification) => !notification.read
+  ).length;
 
   const filteredResults = searchItems.filter((item) => {
     const query = search.toLowerCase().trim();
@@ -137,8 +166,10 @@ export function DashboardLayout({
     switch (severity) {
       case "critical":
         return <AlertCircle size={19} className="text-red-500" />;
+
       case "warning":
         return <AlertTriangle size={19} className="text-amber-500" />;
+
       default:
         return <Info size={19} className="text-blue-500" />;
     }
@@ -153,30 +184,32 @@ export function DashboardLayout({
 
   return (
     <div className="min-h-screen bg-[var(--background)]">
+      {/* SIDEBAR */}
       <Sidebar
         collapsed={sidebarCollapsed}
         onToggle={() => setSidebarCollapsed((prev) => !prev)}
       />
 
+      {/* MAIN CONTENT */}
       <main
         className={`min-h-screen transition-all duration-300 ${
           sidebarCollapsed ? "ml-20" : "ml-64"
         }`}
       >
+        {/* HEADER */}
         <header className="sticky top-0 z-30 flex h-20 items-center justify-between border-b border-[var(--border)] bg-[var(--surface)] px-8">
-
-          {/* Dashboard title */}
+          {/* DASHBOARD TITLE */}
           <div>
             <h2 className="text-lg font-bold text-[var(--foreground)]">
               Cloud Operations Center
             </h2>
+
             <p className="text-xs text-[var(--text-secondary)]">
               Infrastructure management and monitoring
             </p>
           </div>
 
           <div className="flex items-center gap-4">
-
             {/* SEARCH */}
             <div className="relative hidden md:block">
               <Search
@@ -241,6 +274,7 @@ export function DashboardLayout({
                           <p className="text-sm font-semibold text-[var(--foreground)]">
                             {item.title}
                           </p>
+
                           <p className="mt-1 text-xs text-[var(--text-secondary)]">
                             {item.description}
                           </p>
@@ -253,9 +287,11 @@ export function DashboardLayout({
                         size={24}
                         className="mx-auto mb-2 text-[var(--text-muted)]"
                       />
+
                       <p className="text-sm font-medium text-[var(--foreground)]">
                         No results found
                       </p>
+
                       <p className="mt-1 text-xs text-[var(--text-secondary)]">
                         Try another keyword.
                       </p>
@@ -265,14 +301,18 @@ export function DashboardLayout({
               )}
             </div>
 
-            {/* THEME */}
+            {/* THEME TOGGLE */}
             <button
               onClick={toggleTheme}
               className="rounded-xl border border-[var(--border)] p-2.5 text-[var(--text-secondary)] transition hover:bg-[var(--surface-secondary)] hover:text-blue-500"
               aria-label="Toggle theme"
               title={theme === "dark" ? "Light Mode" : "Dark Mode"}
             >
-              {theme === "dark" ? <Sun size={20} /> : <Moon size={20} />}
+              {theme === "dark" ? (
+                <Sun size={20} />
+              ) : (
+                <Moon size={20} />
+              )}
             </button>
 
             {/* NOTIFICATIONS */}
@@ -299,12 +339,12 @@ export function DashboardLayout({
 
               {notificationsOpen && (
                 <div className="absolute right-0 top-full z-50 mt-3 w-96 max-w-[90vw] overflow-hidden rounded-xl border border-[var(--border)] bg-[var(--surface)] shadow-xl">
-
                   <div className="flex items-center justify-between border-b border-[var(--border)] p-4">
                     <div>
                       <h3 className="font-semibold text-[var(--foreground)]">
                         Notifications
                       </h3>
+
                       <p className="mt-1 text-xs text-[var(--text-secondary)]">
                         {unreadCount} unread notification(s)
                       </p>
@@ -326,9 +366,7 @@ export function DashboardLayout({
                         <div
                           key={notification.id}
                           className={`border-b border-[var(--border)] p-4 transition hover:bg-[var(--surface-secondary)] ${
-                            !notification.read
-                              ? "bg-blue-500/[0.04]"
-                              : ""
+                            !notification.read ? "bg-blue-500/[0.04]" : ""
                           }`}
                         >
                           <div className="flex gap-3">
@@ -404,7 +442,7 @@ export function DashboardLayout({
               )}
             </div>
 
-            {/* HELP */}
+            {/* HELP CENTER */}
             <div className="relative">
               <button
                 onClick={() => {
@@ -427,6 +465,7 @@ export function DashboardLayout({
                     <h3 className="font-semibold text-[var(--foreground)]">
                       Help Center
                     </h3>
+
                     <p className="mt-1 text-xs text-[var(--text-secondary)]">
                       Quick access to CloudOps tools
                     </p>
@@ -460,14 +499,16 @@ export function DashboardLayout({
                       Monitoring guide
                     </Link>
 
-                    <Link
-                      href="/settings"
-                      onClick={closeMenus}
-                      className="flex items-center gap-3 rounded-lg px-3 py-3 text-sm text-[var(--foreground)] hover:bg-[var(--surface-secondary)]"
-                    >
-                      <Settings size={17} className="text-blue-500" />
-                      Settings
-                    </Link>
+                    {isAdmin && (
+                      <Link
+                        href="/settings"
+                        onClick={closeMenus}
+                        className="flex items-center gap-3 rounded-lg px-3 py-3 text-sm text-[var(--foreground)] hover:bg-[var(--surface-secondary)]"
+                      >
+                        <BookOpen size={17} className="text-blue-500" />
+                        Settings
+                      </Link>
+                    )}
                   </div>
 
                   <div className="border-t border-[var(--border)] p-3">
@@ -480,7 +521,7 @@ export function DashboardLayout({
               )}
             </div>
 
-            {/* PROFILE */}
+            {/* USER PROFILE */}
             <div className="relative">
               <button
                 onClick={() => {
@@ -515,24 +556,29 @@ export function DashboardLayout({
                     <p className="font-semibold text-[var(--foreground)]">
                       {user?.name || "User"}
                     </p>
+
                     <p className="mt-1 truncate text-xs text-[var(--text-secondary)]">
                       {user?.email || "No email available"}
                     </p>
+
                     <span className="mt-3 inline-flex rounded-full bg-blue-500/10 px-3 py-1 text-xs font-semibold capitalize text-blue-500">
                       {user?.role || "viewer"}
                     </span>
                   </div>
 
                   <div className="p-2">
-                    {user?.role === "admin" && (
-                   <Link
-                     href="/settings"
-                     onClick={() => setProfileOpen(false)}
-                          >
-                     Account Settings
-                   </Link>
-)}
+                    {/* ACCOUNT SETTINGS: ADMIN ONLY */}
+                    {isAdmin && (
+                      <Link
+                        href="/settings"
+                        onClick={closeMenus}
+                        className="block rounded-lg px-3 py-2.5 text-sm text-[var(--foreground)] transition hover:bg-[var(--surface-secondary)]"
+                      >
+                        Account Settings
+                      </Link>
+                    )}
 
+                    {/* SIGN OUT */}
                     <button
                       onClick={() => {
                         closeMenus();
@@ -549,11 +595,14 @@ export function DashboardLayout({
           </div>
         </header>
 
-        {/* Page content */}
+        {/* PAGE CONTENT */}
         <section className="p-8">
           {children}
         </section>
       </main>
+
+      {/* AI CHATBOT: DEVOPS AND VIEWER ONLY */}
+      {canUseChatbot && <Chatbot />}
     </div>
   );
 }
