@@ -2,7 +2,7 @@
 
 Architecture cible sur AWS pour **CloudOps Manager** (Next.js + NestJS + PostgreSQL), pensée pour la **sécurité**, la **scalabilité** et la **haute disponibilité (HA)**.
 
-Schéma : `cloudops-infra-complete.drawio`
+Schéma : `docs/cloudops-infra-complete.png`
 
 ---
 
