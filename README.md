@@ -12,7 +12,7 @@ A centralized web-based platform designed to manage cloud projects, servers, app
 
 ## Table of Contents
 
-- [Overview](#overview)
+ [Overview](#overview)
 - [Business Context](#business-context)
 - [Project Objectives](#project-objectives)
 - [Key Features](#key-features)
@@ -61,7 +61,7 @@ Organizations managing distributed infrastructure often face several operational
 CloudOps Manager provides a centralized solution to these problems by combining resource management, monitoring, and incident handling in a single application.
 
 ---
-<a id="project-objectives"></a>
+<-a id="project-objectives"></a>
 ##  Project Objectives
 
 The main objectives of CloudOps Manager are:
