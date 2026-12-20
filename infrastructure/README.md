@@ -162,7 +162,6 @@ Aucun port 22 ouvert : l'accès aux serveurs passe par **SSM Session Manager**.
 ### NAT Gateway (1 par AZ)
 - **Rôle** : permet aux EC2 privées de **sortir** vers Internet sans être joignables depuis l'extérieur.
 - **Pourquoi un par AZ** : si l'AZ A tombe, les EC2 de l'AZ B gardent leur sortie.
-- **Compromis** : c'est l'un des postes les plus chers. Pour une démo, un seul NAT suffit.
 
 ### Amazon ECR
 - **Rôle** : registre privé d'images Docker. GitHub Actions y pousse les images, les EC2 les téléchargent.
@@ -171,7 +170,7 @@ Aucun port 22 ouvert : l'accès aux serveurs passe par **SSM Session Manager**.
 ### Secrets Manager
 - **Rôle** : stocke `JWT_SECRET`, mot de passe PostgreSQL, avec chiffrement et rotation possible.
 - **Pourquoi** : le cahier des charges interdit les secrets dans Git ou les images (NFR-4). Les instances les lisent au démarrage via leur rôle IAM.
-- **Alternative** : SSM Parameter Store (gratuit en standard, pas de rotation native). Suffisant pour une démo.
+
 
 ### CloudWatch
 - **Rôle** : centralise logs et métriques (CPU, 5xx de l'ALB, connexions RDS) et déclenche des alarmes.
@@ -271,15 +270,14 @@ Constats faits sur le dépôt, à régler avant de déployer :
 
 Les postes les plus coûteux, **facturés même sans trafic** : NAT Gateways (×2), ALB, RDS Multi-AZ, instances EC2 (×2 minimum). Les prix évoluent : à vérifier avec l'**AWS Pricing Calculator** avant de déployer.
 
-Pour une démo ou une soutenance, on peut présenter cette architecture comme **cible** et déployer une version réduite :
 
-| Poste | Production | Démo |
-|---|---|---|
-| NAT | 1 par AZ | 1 seul |
-| RDS | Multi-AZ | Single-AZ, petite instance |
-| ASG | min 2 | min 1 |
-| Secrets | Secrets Manager | Parameter Store |
-| WAF, CloudTrail | Oui | Optionnels |
+| Poste | Production 
+|---|---
+| NAT | 1 par AZ 
+| RDS | Multi-AZ 
+| ASG | min 2 
+| Secrets | Secrets Manager 
+| WAF, CloudTrail | Oui 
 
 ---
 
