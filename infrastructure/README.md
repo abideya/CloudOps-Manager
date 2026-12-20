@@ -8,20 +8,20 @@ Schéma : `docs/cloudops-infra-complete.png`
 
 ## Sommaire
 
-1. [Vue d'ensemble](#1-vue-densemble)
-2. [Schéma simplifié](#2-schéma-simplifié)
-3. [Flux de trafic](#3-flux-de-trafic)
-4. [Réseau](#4-réseau)
-5. [Choix des services et justifications](#5-choix-des-services-et-justifications)
-6. [Sécurité](#6-sécurité)
-7. [Scalabilité](#7-scalabilité)
-8. [Haute disponibilité](#8-haute-disponibilité)
-9. [Observabilité et alertes](#9-observabilité-et-alertes)
-10. [CI/CD](#10-cicd)
-11. [Prérequis côté application](#11-prérequis-côté-application)
-12. [Coûts](#12-coûts)
-13. [Questions d'entretien](#13-questions-dentretien)
-14. [Limites et améliorations](#14-limites-et-améliorations)
+ [Vue d'ensemble](#1-vue-densemble)
+ [Schéma simplifié](#2-schéma-simplifié)
+ [Flux de trafic](#3-flux-de-trafic)
+ [Réseau](#4-réseau)
+[Choix des services et justifications](#5-choix-des-services-et-justifications)
+ [Sécurité](#6-sécurité)
+ [Scalabilité](#7-scalabilité)
+ [Haute disponibilité](#8-haute-disponibilité)
+[Observabilité et alertes](#9-observabilité-et-alertes)
+ [CI/CD](#10-cicd)
+[Prérequis côté application](#11-prérequis-côté-application)
+ [Coûts](#12-coûts)
+ [Questions d'entretien](#13-questions-dentretien)
+ [Limites et améliorations](#14-limites-et-améliorations)
 
 ---
 
